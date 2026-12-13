@@ -1,0 +1,4 @@
+# This is a private birthday page. Ask search engines not to crawl it.
+# Note: this is a polite request, not protection. Anyone with the link can still open the page.
+User-agent: *
+Disallow: /

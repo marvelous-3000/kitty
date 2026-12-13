@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy Birthday, Kitty ❤️</title>
+  <meta name="description" content="A birthday letter for Kitty, with love from Aron.">
+
+  <!-- Keep this page out of search engines. This is NOT password protection: anyone with the link can open it. -->
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+
+  <meta name="theme-color" content="#38221C">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Link preview (iMessage, WhatsApp...). After deploying, replace the image path with the full https:// address, see README. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Happy Birthday, Kitty ❤️">
+  <meta property="og:description" content="Something I made for you.">
+  <meta property="og:image" content="assets/images/share-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/great-vibes-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lora-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/images/hero-bg-mobile.webp" media="(max-width: 639.98px), (max-width: 899.98px) and (orientation: portrait)">
+  <link rel="preload" as="image" href="assets/images/hero-bg-desktop.webp" media="(min-width: 900px), (min-width: 640px) and (orientation: landscape)">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<!-- Optional music: put your own licensed or original audio file in assets/audio/ and set
+     data-music="assets/audio/your-file.mp3" on the body tag below. It never plays on its own. -->
+<body data-music="">
+
+  <!-- Hand-drawn heart illustrations used across the page -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-heart" viewBox="0 0 48 44">
+      <path d="M24 40.5C14.2 32.6 4.6 25 5.2 14.6 5.7 7 14.6 3.4 19.9 8.1c2 1.8 3.3 4.4 4 7 1.2-4.6 4.4-10 10.4-10.1 7.1-.1 11.2 6.3 9.3 13.3-2 7.6-10.4 14.3-18.2 21.6-.6.6-1.6 1.1-2.6 1.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-heart-small" viewBox="0 0 24 22">
+      <path d="M12 19.6C6.4 15.3 2.4 11.8 2.6 7.4 2.8 4.2 6.3 2.4 8.9 4c1.4.9 2.4 2.3 3 3.8.7-1.7 2-3.4 3.9-4 3.1-1 6 1.4 5.5 4.6-.6 4-4.6 7.3-9.1 11.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-heart-solid" viewBox="0 0 24 22">
+      <path d="M12 20.4C5.6 15.6 1.6 11.9 1.6 7.4 1.6 4.3 4 2 6.9 2c2.1 0 4 1.2 5.1 3 1.1-1.8 3-3 5.1-3 2.9 0 5.3 2.3 5.3 5.4 0 4.5-4 8.2-10.4 13z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-heart-big" viewBox="0 0 64 60">
+      <path d="M31.5 54.5C21 45.4 6.2 35.1 6.9 20.3 7.4 10.6 18 5.8 25 10.9c2.9 2.1 4.9 5.6 6 9.3 1.6-5.9 6.2-13.2 14.4-13.3 9.4-.1 14.6 8.6 11.8 17.9-3 10-13.6 18.6-24.4 29.1-1.3 1.2-3.5 1.6-5.2.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-swash" viewBox="0 0 260 36">
+      <path d="M4 30.5C52 18.6 118 11.4 178 12.6c27 .5 54 3.6 78 9.2-25-3.8-52-5.6-79-5.2-60 .9-120 7.6-172 16.4-1.5.3-2.4-2.1-1-2.5z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <main>
+
+    <!-- Section 1: Birthday greeting -->
+    <section class="hero" id="greeting" aria-labelledby="hero-title">
+      <picture class="hero__bg">
+        <source media="(min-width: 900px), (min-width: 640px) and (orientation: landscape)" srcset="assets/images/hero-bg-desktop.webp" width="1920" height="1200">
+        <img src="assets/images/hero-bg-mobile.webp" alt="" width="1080" height="1920" fetchpriority="high" decoding="async">
+      </picture>
+      <span class="deco deco--nofade hero__roses" aria-hidden="true"><img class="sway sway--rose" src="assets/images/hero-roses.webp" alt="" width="512" height="800" fetchpriority="high" decoding="async"></span>
+      <span class="deco deco--nofade hero__gift" aria-hidden="true"><img src="assets/images/hero-gift-candle.webp" alt="" width="516" height="800" decoding="async"></span>
+
+      <div class="hero__inner">
+       <div class="hero__content dz">
+        <div class="card-shadow">
+          <div class="card card--hero deckle-a">
+            <svg class="card__corner-heart" aria-hidden="true" focusable="false"><use href="#i-heart-small"/></svg>
+            <h1 class="hero__title" id="hero-title">
+              <span class="hero__line">Happy</span>
+              <span class="hero__line">Birthday,</span>
+              <span class="hero__line hero__line--name">Kitty<svg class="ic-heart" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg><span class="sr-only"> ❤️</span></span>
+            </h1>
+            <svg class="swash swash--hero" aria-hidden="true" focusable="false"><use href="#i-swash"/></svg>
+          </div>
+        </div>
+
+        <p class="hero__lede">I wanted to make something special for you, something that could bring a little smile to your face and remind you how much you mean to me.</p>
+
+        <div class="divider divider--light" aria-hidden="true"><span></span><svg><use href="#i-heart-solid"/></svg><span></span></div>
+       </div>
+      </div>
+    </section>
+
+    <!-- Section 2: A letter for Kitty -->
+    <section class="letter paper-edge-top blend-bottom" id="letter" aria-labelledby="letter-title">
+      <span class="deco letter__rose" aria-hidden="true"><img class="sway sway--rose-side" src="assets/images/letter-rose.webp" alt="" width="724" height="500" loading="lazy" decoding="async"></span>
+      <span class="deco petal petal--letter" aria-hidden="true"><img class="sway sway--petal" src="assets/images/petal-1.webp" alt="" width="229" height="167" loading="lazy" decoding="async"></span>
+      <span class="deco petal petal--letter-b" aria-hidden="true"><img class="sway sway--petal sway--flip" src="assets/images/petal-3.webp" alt="" width="194" height="162" loading="lazy" decoding="async"></span>
+      <div class="letter__body dz">
+        <h2 class="script-title" id="letter-title">To My Kitty,</h2>
+        <p>On your special day, I just want to take a moment to tell you how grateful I am to have you in my life. You bring a different kind of peace, happiness and warmth that words can hardly describe.i have no idea nee entha ee cheyyunne enn but I am so happy when I am with you.</p>
+      </div>
+    </section>
+
+    <!-- Section 3: What makes you so special to me -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <span class="deco about__flowers" aria-hidden="true"><img class="sway sway--flower" src="assets/images/babys-breath.webp" alt="" width="576" height="552" loading="lazy" decoding="async"></span>
+      <span class="deco petal petal--about" aria-hidden="true"><img class="sway sway--petal" src="assets/images/petal-2.webp" alt="" width="158" height="193" loading="lazy" decoding="async"></span>
+
+      <div class="about__wrap dz">
+        <div class="card-shadow card-shadow--tilt">
+          <div class="card card--about deckle-b">
+            <h2 class="script-title" id="about-title">What Makes You So Special to Me…</h2>
+            <div class="about__content">
+              <svg class="about__big-heart" aria-hidden="true" focusable="false"><use href="#i-heart-big"/></svg>
+              <ul class="hearts-list">
+                <li><svg aria-hidden="true" focusable="false"><use href="#i-heart-small"/></svg><span>The way you stay true to yourself</span></li>
+                <li><svg aria-hidden="true" focusable="false"><use href="#i-heart-small"/></svg><span>your pookie smile (without makeup)</span></li>
+                <li><svg aria-hidden="true" focusable="false"><use href="#i-heart-small"/></svg><span>The way you make me smile without even trying</span></li>
+                <li><svg aria-hidden="true" focusable="false"><use href="#i-heart-small"/></svg><span>Your pseudoscience theories I never agrees with</span></li>
+                <li><svg aria-hidden="true" focusable="false"><use href="#i-heart-small"/></svg><span>The way you made even an atheist like me believe in   prayers.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <img class="about__pin" src="assets/images/gold-heart.webp" alt="" width="218" height="188" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <!-- Section 4: From my heart -->
+    <section class="heart-words paper-edge-top blend-bottom" id="from-my-heart" aria-label="From my heart">
+      <span class="deco heart-words__flowers" aria-hidden="true"><img class="sway sway--flower" src="assets/images/babys-breath.webp" alt="" width="576" height="552" loading="lazy" decoding="async"></span>
+      <span class="deco petal petal--words" aria-hidden="true"><img class="sway sway--petal" src="assets/images/petal-3.webp" alt="" width="194" height="162" loading="lazy" decoding="async"></span>
+      <span class="deco petal petal--words-b" aria-hidden="true"><img class="sway sway--petal sway--flip" src="assets/images/petal-1.webp" alt="" width="229" height="167" loading="lazy" decoding="async"></span>
+      <div class="heart-words__body dz">
+        <div class="divider" aria-hidden="true"><span></span><svg><use href="#i-heart-solid"/></svg><span></span></div>
+        <p>I don’t know what the future holds for us, but I do know how special you are to me. I still remember the day I met you at the mall. The moment I saw you, my hands were trembling, I could barely find the words to speak. But I knew you were the one I wanted to spend my life with.</p>
+        <p>I made this because I wanted to give you something that comes from my heart.</p>
+        <p>More than anything, I want to see you happy — as always.</p>
+        <div class="divider" aria-hidden="true"><span></span><svg><use href="#i-heart-solid"/></svg><span></span></div>
+      </div>
+    </section>
+
+    <!-- Section 5: internal identifier "apology" (no visible heading) -->
+    <section class="apology paper-edge-bottom" id="apology">
+      <span class="deco apology__flowers" aria-hidden="true"><img class="sway sway--flower" src="assets/images/babys-breath.webp" alt="" width="576" height="552" loading="lazy" decoding="async"></span>
+      <span class="deco apology__rose" aria-hidden="true"><span class="mirror"><img class="sway sway--rose-side" src="assets/images/letter-rose.webp" alt="" width="724" height="500" loading="lazy" decoding="async"></span></span>
+      <span class="deco petal petal--apology-a" aria-hidden="true"><img class="sway sway--petal" src="assets/images/petal-2.webp" alt="" width="158" height="193" loading="lazy" decoding="async"></span>
+      <span class="deco petal petal--apology-b" aria-hidden="true"><img class="sway sway--petal sway--flip" src="assets/images/petal-3.webp" alt="" width="194" height="162" loading="lazy" decoding="async"></span>
+
+      <div class="apology__wrap dz">
+        <div class="card-shadow card-shadow--soft">
+          <div class="card card--apology deckle-c">
+            <svg class="apology__heart" aria-hidden="true" focusable="false"><use href="#i-heart-small"/></svg>
+            <p>I know I hurt you when I left, and I never expected you to forgive me. When I called you, I just wanted you to understand what I was going through. But you chose to be there for me when I was at my lowest. That was the moment I promised myself that no matter how difficult life gets, I will never walk away from you unless you asked me to do so.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: The final birthday wish -->
+    <section class="wish" id="wish" aria-label="The final birthday wish">
+      <div class="wish__sky" aria-hidden="true">
+        <picture>
+          <source media="(min-width: 900px), (min-width: 640px) and (orientation: landscape)" srcset="assets/images/sunset-bg-desktop.webp" width="1920" height="1200">
+          <img src="assets/images/sunset-bg-mobile.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="wish__table" aria-hidden="true"></div>
+
+      <div class="wish__body dz">
+        <p class="wish__main">Of all the things I could wish for today, the one I want most is your happiness.</p>
+
+        <p class="wish__greeting">
+          <span>Happy Birthday <span class="nowrap">once again,</span></span>
+          <span>Kitty<svg class="ic-heart" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg><span class="sr-only"> ❤️</span></span>
+        </p>
+
+        <p class="signature">
+          <span class="signature__with">With love,</span>
+          <span class="signature__name">Your Aron</span>
+          <svg class="swash swash--sig" aria-hidden="true" focusable="false"><use href="#i-swash"/></svg>
+        </p>
+      </div>
+
+      <img class="wish__lantern" src="assets/images/lantern-roses.webp" alt="" width="728" height="752" loading="lazy" decoding="async">
+    </section>
+
+  </main>
+</body>
+</html>
