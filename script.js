@@ -200,6 +200,7 @@
     var sky = document.createElement("div");
     sky.className = "petal-sky";
     sky.setAttribute("aria-hidden", "true");
+    var petals = [];
 
     for (var i = 0; i < count; i++) {
       // depth: about 45% far away, 35% in the middle, 20% close to the viewer
@@ -253,6 +254,7 @@
           if (e.animationName === "petal-fly") newPath(petal);
         };
       })(p));
+      petals.push(p);
       sky.appendChild(p.el);
     }
 
@@ -263,6 +265,25 @@
     document.addEventListener("visibilitychange", function () {
       sky.classList.toggle("is-paused", document.hidden);
     });
+
+    // recalibrate petal trajectories when rotating between portrait and landscape
+    // (ignores small vertical-only resizes caused by Safari's collapsing address bar)
+    var lastWidth = window.innerWidth || root.clientWidth;
+    var resizeTimer = 0;
+    function handleViewportChange() {
+      var nextWidth = window.innerWidth || root.clientWidth;
+      if (Math.abs(nextWidth - lastWidth) < 40) return;
+      lastWidth = nextWidth;
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(function () {
+        for (var j = 0; j < petals.length; j++) {
+          petals[j].base = 0;
+          newPath(petals[j]);
+        }
+      }, 180);
+    }
+    window.addEventListener("resize", handleViewportChange, { passive: true });
+    window.addEventListener("orientationchange", handleViewportChange, { passive: true });
   }
 
   /* ------------------------------------------------------------------

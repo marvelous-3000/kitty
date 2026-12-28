@@ -1,5 +1,17 @@
 # Changelog
 
+## V2.4 (28 December 2026): iPhone 17 responsiveness polish
+
+- **Safe-area breathing room:** `--pad` now adds `1rem` past `env(safe-area-inset-left/right)` so content stays cleanly separated from the iPhone 17 Dynamic Island in landscape (`874 × 402`).
+- **Portrait hero framing:** Moderated vertical top spacing (`22svh`) and title scaling (`clamp(2.85rem, 12.2vw, 5.6rem)`) so the greeting card, message, and divider sit balanced on both Safari (`402 × 712`) and full-screen Home Screen views (`402 × 874`).
+- **Complete landscape layout (all 6 sections):**
+  - Section 3 ("What Makes You So Special to Me…") uses a compact card with baby's breath beside it instead of overflowing below.
+  - Section 5 (`apology`) switches to a 2-column card-and-rose layout in phone landscape instead of stacking a 286px rose underneath.
+  - Section 6 (`wish`) respects `env(safe-area-inset-bottom)` for the Home Indicator and scales to fit cleanly inside Safari's `~330px` landscape viewport height.
+- **Rotation-aware floating petals:** `script.js` recalibrates petal paths on portrait ↔ landscape rotation while ignoring vertical-only Safari address bar collapse, and `.petal-sky` uses `100lvh` with GPU compositing to prevent bottom-bar gaps on iOS Safari.
+- **iOS touch & status bar polish:** `.music` meets Apple's `44px` minimum touch target (`touch-action: manipulation`), and `index.html` sets `theme-color` to `#2a1510` with translucent web-app status bar metadata.
+- Files changed: `index.html`, `styles.css`, `script.js`, `CHANGELOG.md`, `README.md`.
+
 ## V2.3 (28 December 2026): phones turned sideways
 
 - The greeting card and message now fit on the first screen.

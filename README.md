@@ -1,6 +1,6 @@
 # Happy Birthday, Kitty ❤️
 
-This is a single-page birthday website for Kitty (version 2.2), with six sections:
+This is a single-page birthday website for Kitty (version 2.4), with six sections:
 
 1. The birthday greeting.
 2. A letter for Kitty.
