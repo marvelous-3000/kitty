@@ -1,16 +1,14 @@
 # Changelog
 
-## V2.4 (28 December 2026): iPhone 17 responsiveness polish
+## V3.0 (28 December 2026): passcode screen and visit dashboard
 
-- **Safe-area breathing room:** `--pad` now adds `1rem` past `env(safe-area-inset-left/right)` so content stays cleanly separated from the iPhone 17 Dynamic Island in landscape (`874 × 402`).
-- **Portrait hero framing:** Moderated vertical top spacing (`22svh`) and title scaling (`clamp(2.85rem, 12.2vw, 5.6rem)`) so the greeting card, message, and divider sit balanced on both Safari (`402 × 712`) and full-screen Home Screen views (`402 × 874`).
-- **Complete landscape layout (all 6 sections):**
-  - Section 3 ("What Makes You So Special to Me…") uses a compact card with baby's breath beside it instead of overflowing below.
-  - Section 5 (`apology`) switches to a 2-column card-and-rose layout in phone landscape instead of stacking a 286px rose underneath.
-  - Section 6 (`wish`) respects `env(safe-area-inset-bottom)` for the Home Indicator and scales to fit cleanly inside Safari's `~330px` landscape viewport height.
-- **Rotation-aware floating petals:** `script.js` recalibrates petal paths on portrait ↔ landscape rotation while ignoring vertical-only Safari address bar collapse, and `.petal-sky` uses `100lvh` with GPU compositing to prevent bottom-bar gaps on iOS Safari.
-- **iOS touch & status bar polish:** `.music` meets Apple's `44px` minimum touch target (`touch-action: manipulation`), and `index.html` sets `theme-color` to `#2a1510` with translucent web-app status bar metadata.
-- Files changed: `index.html`, `styles.css`, `script.js`, `CHANGELOG.md`, `README.md`.
+- A passcode screen that tells the visitor visits can be seen.
+- `dashboard.html` shows who visited, device, times and totals (admin code needed).
+- Visits are stored in Supabase. Set it up in `config.js`.
+
+## V2.4 (28 December 2026): verse reference
+
+- Added "Tobit 8:7" under the signature. Files changed: `index.html`, `styles.css`, `CHANGELOG.md`.
 
 ## V2.3 (28 December 2026): phones turned sideways
 

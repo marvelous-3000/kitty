@@ -47,11 +47,7 @@
   --rose: #D98B91;
 
   --paper: #f5e7db;
-  --pad: max(
-    clamp(1.25rem, 5.5vw, 3rem),
-    calc(env(safe-area-inset-left, 0px) + 1rem),
-    calc(env(safe-area-inset-right, 0px) + 1rem)
-  );
+  --pad: clamp(1.25rem, 5.5vw, 3rem);
   --script: "Great Vibes", "Snell Roundhand", "Apple Chancery", cursive;
   --signature: "Allura", "Great Vibes", "Snell Roundhand", cursive;
   --serif: "Lora", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
@@ -285,10 +281,10 @@ p {
   min-height: 100vh;
   min-height: 100svh;
   padding:
-    calc(env(safe-area-inset-top, 0px) + max(clamp(7.75rem, 36vw, 14rem), 22vh))
+    calc(env(safe-area-inset-top, 0px) + max(clamp(8.5rem, 40vw, 15rem), 27vh))
     var(--pad)
-    calc(env(safe-area-inset-bottom, 0px) + 2.5rem);
-  padding-top: calc(env(safe-area-inset-top, 0px) + max(clamp(7.75rem, 36vw, 14rem), 22svh));
+    calc(env(safe-area-inset-bottom, 0px) + 3rem);
+  padding-top: calc(env(safe-area-inset-top, 0px) + max(clamp(8.5rem, 40vw, 15rem), 27svh));
   background: #2a1510;
   color: var(--cream);
 }
@@ -355,7 +351,7 @@ p {
   margin: 0;
   font-family: var(--script);
   font-weight: 400;
-  font-size: clamp(2.85rem, 12.2vw, 5.6rem);
+  font-size: clamp(3rem, 13vw, 5.6rem);
   line-height: 1;
   color: var(--burgundy);
 }
@@ -998,6 +994,15 @@ p {
   opacity: 0.85;
 }
 
+.signature__verse {
+  display: block;
+  margin-top: 0.7rem;
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--champagne);
+  text-shadow: 0 1px 2px rgba(45, 15, 30, 0.8), 0 0 12px rgba(45, 15, 30, 0.8);
+}
 .wish__lantern {
   align-self: flex-end;
   width: var(--lw);
@@ -1205,16 +1210,11 @@ p {
 
   .petal-sky {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100lvh;
+    inset: 0;
     z-index: 15;
     overflow: hidden;
     pointer-events: none;
     contain: strict;
-    transform: translate3d(0, 0, 0);
   }
   .petal-sky .fly {
     position: absolute;
@@ -1316,17 +1316,14 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.65rem 1.05rem;
+  padding: 0.55rem 0.95rem;
   border: 1px solid rgba(232, 201, 165, 0.55);
   border-radius: 999px;
-  font: 500 0.875rem/1 var(--serif);
+  font: 500 0.85rem/1 var(--serif);
   color: var(--cream);
   background: rgba(56, 34, 28, 0.78);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
   cursor: pointer;
 }
 .music:focus-visible {
@@ -1346,52 +1343,47 @@ p {
 }
 
 /* ===================================================================
-   Phones turned sideways (V2.4), tuned for iPhone 17 (874 x 402 full,
-   ~874 x 330 in Safari). Elements scale to short viewport height, all
-   six sections adapt cleanly, and side padding clears Dynamic Island
-   with breathing room.
+   Phones turned sideways (V2.3), e.g. iPhone 17 at 874 x 402.
+   The screen is wide but very short, so things are sized by its height,
+   and the side padding keeps words clear of the Dynamic Island.
    =================================================================== */
 @media (orientation: landscape) and (max-height: 500px) {
   :root {
-    --pad: max(
-      3rem,
-      calc(env(safe-area-inset-left, 0px) + 1rem),
-      calc(env(safe-area-inset-right, 0px) + 1rem)
-    );
+    --pad: max(3rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   }
 
-  /* Section 1: Greeting — fits cleanly inside Safari's ~330px landscape height */
+  /* greeting: card and message fit on the first screen */
   .hero {
     padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
-    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
   }
   .hero__inner {
-    max-width: min(50vw, 28rem);
+    max-width: min(52vw, 29rem);
   }
   .hero .card-shadow {
-    max-width: 19rem;
+    max-width: 20rem;
     margin: 0 auto;
   }
   .card--hero {
-    padding: 0.9rem 1.2rem 0.8rem;
+    padding: 1rem 1.25rem 0.9rem;
   }
   .hero__title {
-    font-size: clamp(2.1rem, 11.5svh, 3.1rem);
+    font-size: clamp(2.25rem, 12svh, 3.25rem);
   }
   .hero__lede {
-    margin-top: 0.65rem;
-    font-size: 0.95rem;
-    line-height: 1.48;
+    margin-top: 0.8rem;
+    font-size: 1rem;
+    line-height: 1.5;
   }
   .hero .divider {
     display: none;
   }
 
-  /* Section 2: Letter — rose beside the words instead of above them */
+  /* letter: rose beside the words instead of above them */
   .letter {
     grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
     align-items: center;
-    padding: 2.25rem 0;
+    padding: 2.5rem 0;
   }
   .letter__rose {
     width: calc(100% + 14px);
@@ -1399,134 +1391,53 @@ p {
   }
   .letter__body {
     margin: 0;
-    padding: 0 var(--pad) 0 1rem;
+    padding-left: 1rem;
   }
   .petal--letter,
   .petal--letter-b {
     display: none;
   }
 
-  /* Section 3: About — compact card with baby's breath beside it */
   .about {
-    padding: 2.75rem var(--pad) 3rem;
-  }
-  .about__wrap {
-    width: min(64vw, 31rem);
-    transform: translateX(-8%);
-  }
-  .card--about {
-    padding: 1.6rem 1.75rem 1.4rem;
+    padding-top: 3rem;
+    padding-bottom: 3.5rem;
   }
   .card--about .script-title {
-    font-size: 2.25rem;
-    margin-bottom: 0.2em;
+    font-size: 2.5rem;
   }
-  .hearts-list li {
-    padding: 0.2em 0;
-    font-size: 1rem;
-    line-height: 1.38;
-  }
-  .about__pin {
-    top: -1.35rem;
-    width: 3.4rem;
-  }
-  .about__flowers {
-    right: 1vw;
-    bottom: 50%;
-    width: min(24vw, 210px);
-    transform: translateY(50%);
-  }
-  .petal--about {
-    display: none;
-  }
-
-  /* Section 4: From my heart */
   .heart-words {
-    padding: 3rem var(--pad);
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
   }
-  .heart-words p {
-    font-size: 1.05rem;
-    line-height: 1.65;
-  }
-  .heart-words__flowers {
-    width: min(20vw, 175px);
-  }
-
-  /* Section 5: Apology — side-by-side card and rose */
   .apology {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.68fr);
-    align-items: center;
-    column-gap: 1.25rem;
-    padding: 2.5rem var(--pad) 3rem;
-  }
-  .apology__wrap {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: center;
-    width: min(100%, 31rem);
-  }
-  .card--apology {
-    padding: 1.5rem 1.75rem;
-  }
-  .card--apology p {
-    font-size: 1rem;
-    line-height: 1.65;
-  }
-  .apology__heart {
-    width: 1.4rem;
-    margin-bottom: 0.7rem;
-  }
-  .apology__rose {
-    position: relative;
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-    right: auto;
-    bottom: auto;
-    width: calc(100% + var(--pad) + 14px);
-    max-width: 360px;
-    margin-right: calc(-1 * var(--pad) - 14px);
-  }
-  .apology__flowers {
-    width: min(18vw, 150px);
-  }
-  .petal--apology-a,
-  .petal--apology-b {
-    display: none;
+    padding-top: 3rem;
   }
 
-  /* Section 6: Final wish — words on the left, lantern on the right, clears home indicator */
+  /* final wish: words on the left, lantern on the right */
   .wish {
-    --lw: min(36vw, 88svh);
+    --lw: min(38vw, 95svh);
     justify-content: center;
     min-height: 100svh;
-    padding: 1rem var(--pad) calc(env(safe-area-inset-bottom, 0px) + 0.85rem);
+    padding: 1.25rem var(--pad) 0.75rem;
   }
   .wish__body {
-    max-width: calc(100% - var(--lw) * 0.76);
+    max-width: calc(100% - var(--lw) * 0.72);
     margin: 0 auto 0 0;
   }
   .wish__main {
-    font-size: clamp(1.7rem, 6.2svh, 2.05rem);
-    line-height: 1.22;
+    font-size: 2.1rem;
   }
   .wish__greeting {
-    margin-top: 0.55rem;
-    padding: 0.75rem 2.2rem;
-    font-size: clamp(1.55rem, 5.6svh, 1.85rem);
+    margin-top: 0.8rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    font-size: 1.9rem;
   }
   .signature {
-    margin-top: 0.55rem;
-  }
-  .signature__with {
-    font-size: 1rem;
+    margin-top: 0.8rem;
   }
   .signature__name {
-    font-size: clamp(2.4rem, 9svh, 2.85rem);
-  }
-  .swash--sig {
-    width: 6.5rem;
-    margin-top: -0.35rem;
+    font-size: 2.9rem;
   }
   .wish__lantern {
     position: absolute;
@@ -1535,3 +1446,44 @@ p {
     margin: 0;
   }
 }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .signature {
+    margin-top: 0.5rem;
+  }
+  .signature__verse {
+    margin-top: 0.2rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* ---------- Passcode screen (V3) ---------- */
+.gated, .gated body { overflow: hidden; }
+.gated main, .gated .petal-sky { visibility: hidden; }
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  overflow: auto;
+  padding: 1.5rem;
+  background: radial-gradient(circle at 50% 30%, #5a2a2c, #2a1712 70%);
+  color: var(--cream);
+  text-align: center;
+}
+.gate__box { margin: auto; width: min(100%, 19rem); }
+.gate__title { display: block; margin-bottom: 1rem; font-family: var(--script); font-size: 2.6rem; line-height: 1.2; }
+.gate input,
+.gate button {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.8rem 1rem;
+  border-radius: 999px;
+  font: 1rem var(--serif); /* 16px stops iPhone zooming in */
+  text-align: center;
+}
+.gate input { border: 1px solid var(--champagne); background: var(--cream); color: var(--brown); }
+.gate button { border: 0; background: var(--red); color: var(--cream); cursor: pointer; }
+.gate button:disabled { opacity: 0.6; }
+.gate__note { margin-top: 1rem; font-size: 0.9rem; color: var(--champagne); }
+.gate__error { margin-top: 0.5rem; min-height: 1.5em; font-size: 0.9rem; }
