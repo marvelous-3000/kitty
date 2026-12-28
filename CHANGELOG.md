@@ -1,5 +1,14 @@
 # Changelog
 
+## V2.3 (28 December 2026): phones turned sideways
+
+- The greeting card and message now fit on the first screen.
+- The letter shows the rose beside the words.
+- The final section places the lantern beside the words and sizes it to the screen height.
+- Side padding keeps words clear of the Dynamic Island.
+- Sideways phones use the phone number and size of floating petals.
+- The upright phone design is unchanged. Files changed: `styles.css`, `script.js`, `CHANGELOG.md`.
+
 ## V2.2 (11 December 2026): signature
 
 - In the final section, the signature now reads **"With love, / Your Aron"** (previously "With love, / Aron"). The spelling "Aron" is unchanged.

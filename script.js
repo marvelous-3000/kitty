@@ -132,6 +132,7 @@
      ------------------------------------------------------------------ */
   function setupPetalSky() {
     var vw = window.innerWidth || root.clientWidth;
+    if ((window.innerHeight || root.clientHeight) <= 500) vw = Math.min(vw, 400); // sideways phone: use the phone petal settings
     var count = vw >= 1100 ? 20 : vw >= 700 ? 17 : 15;    // desktop / tablet / phone (a few are always off-screen)
     var scale = vw >= 1100 ? 1.3 : vw >= 700 ? 1.15 : 1;
     var images = ["assets/images/petal-1.webp", "assets/images/petal-2.webp", "assets/images/petal-3.webp"];

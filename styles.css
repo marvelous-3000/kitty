@@ -1332,3 +1332,108 @@ p {
     animation: none;
   }
 }
+
+/* ===================================================================
+   Phones turned sideways (V2.3), e.g. iPhone 17 at 874 x 402.
+   The screen is wide but very short, so things are sized by its height,
+   and the side padding keeps words clear of the Dynamic Island.
+   =================================================================== */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --pad: max(3rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  }
+
+  /* greeting: card and message fit on the first screen */
+  .hero {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
+  }
+  .hero__inner {
+    max-width: min(52vw, 29rem);
+  }
+  .hero .card-shadow {
+    max-width: 20rem;
+    margin: 0 auto;
+  }
+  .card--hero {
+    padding: 1rem 1.25rem 0.9rem;
+  }
+  .hero__title {
+    font-size: clamp(2.25rem, 12svh, 3.25rem);
+  }
+  .hero__lede {
+    margin-top: 0.8rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .hero .divider {
+    display: none;
+  }
+
+  /* letter: rose beside the words instead of above them */
+  .letter {
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    align-items: center;
+    padding: 2.5rem 0;
+  }
+  .letter__rose {
+    width: calc(100% + 14px);
+    margin: 0 0 0 -14px;
+  }
+  .letter__body {
+    margin: 0;
+    padding-left: 1rem;
+  }
+  .petal--letter,
+  .petal--letter-b {
+    display: none;
+  }
+
+  .about {
+    padding-top: 3rem;
+    padding-bottom: 3.5rem;
+  }
+  .card--about .script-title {
+    font-size: 2.5rem;
+  }
+  .heart-words {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .apology {
+    padding-top: 3rem;
+  }
+
+  /* final wish: words on the left, lantern on the right */
+  .wish {
+    --lw: min(38vw, 95svh);
+    justify-content: center;
+    min-height: 100svh;
+    padding: 1.25rem var(--pad) 0.75rem;
+  }
+  .wish__body {
+    max-width: calc(100% - var(--lw) * 0.72);
+    margin: 0 auto 0 0;
+  }
+  .wish__main {
+    font-size: 2.1rem;
+  }
+  .wish__greeting {
+    margin-top: 0.8rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    font-size: 1.9rem;
+  }
+  .signature {
+    margin-top: 0.8rem;
+  }
+  .signature__name {
+    font-size: 2.9rem;
+  }
+  .wish__lantern {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+  }
+}
