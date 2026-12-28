@@ -30,7 +30,7 @@
     <button id="refresh">Refresh</button>
     <h2>Totals</h2><div class="cards" id="totals"></div>
     <h2>Sessions</h2>
-    <div class="scroll"><table><thead><tr><th>Who</th><th>Device</th><th>Opened</th><th>Last active</th><th>Active time</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>Who</th><th>Device</th><th>Opened</th><th>Last active</th><th>Active time</th><th>Read</th><th>IP address</th></tr></thead><tbody id="rows"></tbody></table></div>
   </div>
 </main>
 <script>
@@ -58,7 +58,7 @@
     }));
     $("rows").replaceChildren.apply($("rows"), list.map(function (s) {
       var tr = el("tr", "");
-      [s.name, device(s.device || "", s.screen || ""), when(s.started_at), when(s.last_seen), dur(s.active_seconds)].forEach(function (v) { tr.append(el("td", v)); });
+      [s.name, device(s.device || "", s.screen || ""), when(s.started_at), when(s.last_seen), dur(s.active_seconds), (s.max_scroll || 0) + "%", s.ip || "—"].forEach(function (v) { tr.append(el("td", v)); });
       return tr;
     }));
   }

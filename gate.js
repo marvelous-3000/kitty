@@ -21,7 +21,13 @@
   }
 
   function track(session) {
-    var active = 0, last = Date.now(), touched = Date.now();
+    var active = 0, last = Date.now(), touched = Date.now(), deepest = 0;
+    function measure() {
+      var h = root.scrollHeight;
+      if (h) deepest = Math.max(deepest, Math.min(100, Math.round((window.scrollY + window.innerHeight) / h * 100)));
+    }
+    window.addEventListener("scroll", measure, { passive: true });
+    measure();
     function tick() {
       var now = Date.now();
       // count only while the page is on screen and was used in the last minute
@@ -29,7 +35,7 @@
       last = now;
     }
     function send(keepalive) {
-      rpc("kb_beat", { p_session: session, p_active: Math.round(active / 1000) }, keepalive).catch(function () {});
+      rpc("kb_beat", { p_session: session, p_active: Math.round(active / 1000), p_scroll: deepest }, keepalive).catch(function () {});
     }
     ["pointerdown", "touchstart", "scroll", "keydown", "mousemove"].forEach(function (ev) {
       window.addEventListener(ev, function () { tick(); touched = Date.now(); }, { passive: true });

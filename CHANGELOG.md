@@ -1,5 +1,9 @@
 # Changelog
 
+## V3.1 (28 December 2026): reading depth and IP address
+
+- Records how far the page was read and the IP address. The passcode screen says so.
+
 ## V3.0 (28 December 2026): passcode screen and visit dashboard
 
 - A passcode screen that tells the visitor visits can be seen.
