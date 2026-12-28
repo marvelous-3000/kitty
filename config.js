@@ -1,6 +1,5 @@
-// Paste your Supabase details between the quotes. Use the publishable (or anon) key only.
-// While these are empty, the site opens without a passcode and nothing is recorded.
+// Supabase connection (publishable key only, never the secret key).
 window.KB_CONFIG = {
-  url: "",
-  key: ""
+  url: "https://viwbcysfakwbzqbufimz.supabase.co",
+  key: "sb_publishable_tKUUj_FqeUArRTHI04u4kg_ErMricVU"
 };
