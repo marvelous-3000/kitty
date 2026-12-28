@@ -66,7 +66,7 @@
     '<label class="gate__title" for="gate-code">For someone special</label>' +
     '<input id="gate-code" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Enter your code">' +
     '<button type="submit">Open</button>' +
-    '<p class="gate__note">I’ll be able to see when you visit 🤍</p>' +
+    '<p class="gate__note">...</p>' +
     '<p class="gate__error" role="alert"></p>' +
     "</form>";
   document.body.appendChild(gate);
